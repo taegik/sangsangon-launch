@@ -220,20 +220,34 @@ header p{font-size:clamp(16px,4.3vw,20px);text-wrap:balance}
 .bar{position:fixed;inset:auto 0 0;z-index:9;padding:10px max(16px,calc(50vw - 300px)) calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(#fff0,#fffffff2 34%);transition:transform .3s,visibility .3s}
 .bar .go{min-height:58px;background:var(--teal);box-shadow:0 6px 18px #078a8355}
 .bar.off{transform:translateY(110%);visibility:hidden}
-#msg{margin:14px 0 0;font-weight:600;min-height:1.5em}
+/* 오픈 전 안내 팝업 */
+#soon{margin:auto;width:min(340px,calc(100vw - 40px));padding:26px 22px 20px;border:0;border-radius:26px;background:#fff;color:var(--navy);text-align:center;overflow:hidden}
+#soon[open]{animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+#soon::backdrop{background:#0b2230a6}
+#soon .art{position:relative;height:196px;margin:-26px -22px 18px;overflow:hidden;background:repeating-conic-gradient(from 0deg at 50% 60%,#ffe38c 0 9deg,#fff0b8 9deg 18deg)}
+#soon .mini{position:absolute;width:500px;aspect-ratio:1254/1030;left:calc(50% - 165px);top:-222px;container-type:inline-size}
+#soon h3{font-size:25px;font-weight:900;letter-spacing:-.03em;line-height:1.25}
+#soon h3 b{color:var(--teal);font-weight:900}
+#soon p{margin:7px 0 18px}
+#soon button{width:100%;min-height:52px;border:0;border-radius:15px;background:var(--navy);color:#fff;font:inherit;font-weight:800;cursor:pointer}
 </style>
 <section class="app" id="install">
 <h2>상상ON 앱 설치</h2>
 <p id="guide">버튼을 누르면 내 휴대폰에 맞는 스토어로 연결됩니다.</p>
 <div id="main"><a class="go" id="go" data-os="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 21h16"/></svg><span id="goText">앱 설치 바로가기</span></a></div>
 <div class="two"><a class="st" id="aos" data-os="android">Android 설치</a><a class="st" id="ios" data-os="ios">iPhone 설치</a></div>
-<p id="msg" role="status"></p>
 </section>
+<dialog id="soon" aria-labelledby="soonT">
+<div class="art" aria-hidden="true"><div class="mini" id="mini"></div></div>
+<h3 id="soonT">곧 상상이 켜집니다, <b>ON!</b></h3>
+<p>앱은 1월 4일부터 설치할 수 있어요.</p>
+<button type="button" id="soonX">확인</button>
+</dialog>
 <div class="bar" id="bar"><a class="go" id="barGo" data-os="auto"><span id="barText">상상ON 앱 설치하기</span></a></div>
 
 <script>
 {
-  // ▼ 스토어 링크: 따옴표 안에 주소만 넣으면 모든 설치 버튼에 적용됩니다.
+  // ▼ 스토어 링크: 따옴표 안에 주소만 넣으면 모든 설치 버튼에 적용되고, 오픈 전 문구와 팝업은 자동으로 사라집니다.
   const STORE = {
     android: "",   // 예) https://play.google.com/store/apps/details?id=...
     ios: ""        // 예) https://apps.apple.com/kr/app/id...
@@ -242,9 +256,24 @@ header p{font-size:clamp(16px,4.3vw,20px);text-wrap:balance}
   const $ = id => document.getElementById(id), ua = navigator.userAgent;
   const os = /android/i.test(ua) ? "android"
     : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : "";
-  if (os) $("goText").textContent = os === "android" ? "Google Play에서 설치하기" : "App Store에서 설치하기";
-  else { $("main").hidden = true; $("guide").textContent = "사용 중인 휴대폰에 맞는 버튼을 눌러 주세요."; }
-  // 하단 버튼: PC에서는 설치 영역으로 이동, 링크 준비 전에는 안내 문구가 있는 설치 영역으로 이동
+  const ready = os ? !!STORE[os] : !!(STORE.android || STORE.ios);
+  $("main").hidden = !os && ready;
+  if (ready) {
+    if (os) $("goText").textContent = os === "android" ? "Google Play에서 설치하기" : "App Store에서 설치하기";
+    else $("guide").textContent = "사용 중인 휴대폰에 맞는 버튼을 눌러 주세요.";
+  } else {
+    $("goText").textContent = $("barText").textContent = "1월 4일 오픈 예정";
+    $("guide").textContent = "앱은 1월 4일부터 설치할 수 있습니다.";
+  }
+  if (!STORE.android) $("aos").textContent = "Android 오픈 예정";
+  if (!STORE.ios) $("ios").textContent = "iPhone 오픈 예정";
+  // 오픈 전 안내 팝업: 메인 이미지의 캐릭터를 그대로 사용
+  const soon = $("soon");
+  $("mini").append(document.querySelector(".c3").cloneNode(true));
+  $("soonX").addEventListener("click", () => soon.close());
+  soon.addEventListener("click", e => { if (e.target === soon) soon.close(); });
+
+  // 하단 버튼: 설치 영역이 보이면 숨기고, PC에서는 설치 영역으로 이동
   const bar = $("bar"), toInstall = () => $("install").scrollIntoView({ behavior: "smooth" });
   const seen = new IntersectionObserver(([e]) => bar.classList.toggle("off", e.isIntersecting), { rootMargin: "0px 0px -90px" });
   seen.observe($("install"));
@@ -252,10 +281,7 @@ header p{font-size:clamp(16px,4.3vw,20px);text-wrap:balance}
     const url = STORE[a.dataset.os === "auto" ? os : a.dataset.os];
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; continue; }
     a.setAttribute("role", "button"); a.tabIndex = 0;
-    const tell = () => {
-      if (a.id === "barGo") toInstall();
-      if (os || a.id !== "barGo") $("msg").textContent = "앱 설치 링크를 준비하고 있습니다.";
-    };
+    const tell = () => a.id === "barGo" && ready ? toInstall() : soon.showModal();
     a.addEventListener("click", tell);
     a.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tell(); } });
   }
