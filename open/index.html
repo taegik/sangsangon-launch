@@ -29,8 +29,9 @@ html.iweb .i,html.iapp .ia{display:block}
 .ia{display:none}
 .evn{margin-top:14px;font-size:15px;text-wrap:balance}
 html.iweb .a{display:none}
-.notice{background:var(--navy);color:#fff;padding-block:13px;text-align:center;font-size:16px;line-height:1.45;text-wrap:balance}
-.notice b{color:var(--sun);font-weight:800}
+.top{padding-block:16px 0}
+.top .sorry{margin:0;box-shadow:0 3px 12px #0b5c5722}
+.top .sorry p{font-weight:700;margin-top:8px}
 .sorry{background:#fff;border-radius:18px;padding:20px 18px;margin:16px 0 18px;text-align:left;font-size:16.5px;line-height:1.6}
 .sorry b{display:block;font-size:18px;font-weight:800;line-height:1.4;margin-bottom:7px}
 html.iweb .sum{grid-template-columns:1fr 24px 1fr;max-width:420px;margin-inline:auto}
@@ -43,8 +44,8 @@ html.iweb .sum .cups{width:88px}
     : /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? "ios" : "";
   if (os === "ios") document.documentElement.classList.add(IOS_APP ? "iapp" : "iweb");
 </script>
-<section class="notice i"><b>아이폰은 웹으로 먼저 오픈합니다.</b><br>앱 설치가 늦어져 죄송합니다.</section>
-<section class="notice ia"><b>아이폰 앱 승인이 완료되었습니다.</b><br><span id="iaT">이제 앱을 바로 이용하실 수 있습니다.</span><br>혼선을 드려 죄송합니다.</section>
+<section class="top i"><div class="sorry"><b>아이폰 이용 임직원분들께 죄송합니다.</b>앱스토어 심사가 늦어져 앱 설치가 아직 어렵습니다. 그동안 같은 내용의 웹페이지로 이용해 주세요. 앱이 열리면 문자로 설치 링크를 보내드리겠습니다.<p>이벤트는 웹에서 먹거리만 신청하셔도 응모됩니다.</p></div></section>
+<section class="top ia"><div class="sorry"><b>아이폰 앱 승인이 완료되었습니다.</b><span id="iaT">이제 앱을 바로 이용하실 수 있습니다.</span> 혼선을 드려 죄송합니다.</div></section>
 
 <style>
 header{padding-top:34px;text-align:center}
@@ -258,7 +259,7 @@ html.iweb .a2{display:none!important}
 <section class="app" id="install">
 <h2 class="a">상상ON 앱 설치</h2>
 <h2 class="i">상상ON 이용하기</h2>
-<div class="sorry i"><b>아이폰 이용 임직원분들께 죄송합니다.</b>앱스토어 심사가 늦어져 앱 설치가 아직 어렵습니다. 그동안 같은 내용의 웹페이지로 이용해 주세요. 앱이 열리면 문자로 설치 링크를 보내드리겠습니다.</div>
+<p class="i">앱이 열리기 전까지 웹페이지로 이용해 주세요.</p>
 <p id="guide" class="a">버튼을 누르면 내 휴대폰에 맞는 스토어로 연결됩니다.</p>
 <div id="main"><a class="go" id="go" data-os="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10 12 15.5 17.5 10M4 21h16"/></svg><span id="goText">앱 설치 바로가기</span></a></div>
 <div class="two a2"><a class="st" id="aos" data-os="android">Android 설치</a><a class="st" id="ios" data-os="ios">iPhone 설치</a></div>
