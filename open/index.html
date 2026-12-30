@@ -29,6 +29,11 @@ html.iweb .i,html.iapp .ia{display:block}
 .ia{display:none}
 .evn{margin-top:14px;font-size:15px;text-wrap:balance}
 html.iweb .a{display:none}
+.openbar{background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;gap:4px 9px;justify-content:center;align-items:center;text-align:center;font-weight:800;font-size:17px;line-height:1.4;padding:12px 16px}
+.openbar[hidden]{display:none}
+.openbar b{font-weight:inherit}
+.openbar em{font-style:normal;color:#ffd45e}
+.openbar i{font-style:normal;background:#ffd45e;color:var(--navy);border-radius:99px;padding:2px 11px}
 .top{padding-block:16px 0}
 .top .sorry{margin:0;box-shadow:0 3px 12px #0b5c5722}
 .top .sorry b{font-size:20px;margin-bottom:8px}
@@ -42,6 +47,7 @@ html.iweb .sum{grid-template-columns:1fr 24px 1fr;max-width:420px;margin-inline:
 html.iweb .sum .cups{width:88px}
 </style>
 </head><body>
+<div class="openbar" id="openbar"><span><b>1월 4일(월)</b> <em>오전 8시</em> 오픈</span></div>
 <script src="../links.js"></script>
 <script>
   const os = /android/i.test(navigator.userAgent) ? "android"
@@ -59,7 +65,7 @@ h1 b{color:var(--teal);font-weight:900}
 header p{font-size:clamp(16px,4.3vw,20px);text-wrap:balance}
 </style>
 <header>
-<span class="chip">상상ON OPEN · 1/4</span>
+<span class="chip" id="chip">상상ON OPEN · 1/4</span>
 <h1>도전·연결·존중,<br><b>상상ON</b> 런칭 이벤트</h1>
 <p>1월 4일, 도전하고, 연결되고, 존중하는 상상인의 새로운 시작</p>
 </header>
@@ -271,7 +277,7 @@ html.iweb .a2{display:none!important}
 <dialog id="soon" aria-labelledby="soonT">
 <div class="art" aria-hidden="true"><div class="mini" id="mini"></div></div>
 <h3 id="soonT">곧 상상이 켜집니다, <b>ON!</b></h3>
-<p id="soonP">앱은 1월 4일부터 설치할 수 있어요.</p>
+<p id="soonP" style="text-wrap:balance">앱은 1월 4일 오전 8시부터 설치할 수 있어요.</p>
 <button type="button" id="soonX">확인</button>
 </dialog>
 <div class="bar" id="bar"><a class="go" id="barGo" data-os="auto"><span id="barText">상상ON 앱 설치하기</span></a></div>
@@ -282,16 +288,23 @@ html.iweb .a2{display:none!important}
   // 아이폰은 앱스토어 주소가 있으면 앱스토어로, 없으면 웹페이지로 연결
   const iosUrl = LINK.ios || LINK.web, urlOf = { android: LINK.android, ios: iosUrl };
   const iosWeb = !IOS_APP, mine = os && urlOf[os];
-  if (!OPENED) $("iaT").textContent = "1월 4일부터 앱을 바로 이용하실 수 있습니다.";
+  // 맨 위 띠: 오픈 전에는 남은 날짜, 오픈 후에는 이벤트 마감, 1/11부터는 숨김
+  const kday = d => Math.floor((+d + 9 * 36e5) / 864e5), left = kday(OPEN_AT) - kday(Date.now());
+  if (!OPENED) {
+    $("chip").textContent = "1월 4일(월) 오전 8시 OPEN";
+    $("openbar").insertAdjacentHTML("afterbegin", `<i>${left > 0 ? "D-" + left : "D-DAY"}</i>`);
+  } else if (Date.now() < Date.parse("2027-01-11T00:00:00+09:00")) $("openbar").innerHTML = "<span>상상ON 오픈! 이벤트 응모는 <em>1/10(일)까지</em></span>";
+  else $("openbar").hidden = true;
+  if (!OPENED) $("iaT").textContent = "1월 4일 오전 8시부터 앱을 바로 이용하실 수 있습니다.";
   if (os === "ios" && iosWeb) {
     $("goText").textContent = $("barText").textContent = "웹으로 바로 이용하기";
-    $("soonP").textContent = OPENED ? "웹페이지를 준비하고 있어요. 조금만 기다려 주세요." : "웹페이지는 1월 4일부터 이용할 수 있어요.";
+    $("soonP").textContent = OPENED ? "웹페이지를 준비하고 있어요. 조금만 기다려 주세요." : "웹페이지는 1월 4일 오전 8시부터 이용할 수 있어요.";
     document.querySelector("#go svg").remove();
   } else if (mine) {
     $("goText").textContent = os === "android" ? "Google Play에서 설치하기" : "App Store에서 설치하기";
   } else if (os) {
-    $("goText").textContent = $("barText").textContent = "1월 4일 오픈 예정";
-    $("guide").textContent = "앱은 1월 4일부터 설치할 수 있습니다.";
+    $("goText").textContent = $("barText").textContent = "1월 4일 오전 8시 오픈 예정";
+    $("guide").textContent = "앱은 1월 4일 오전 8시부터 설치할 수 있습니다.";
   } else {
     $("main").hidden = true;
     $("barText").textContent = "상상ON 이용하기";
