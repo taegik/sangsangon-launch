@@ -31,7 +31,11 @@ html.iweb .i,html.iapp .ia{display:block}
 html.iweb .a{display:none}
 .top{padding-block:16px 0}
 .top .sorry{margin:0;box-shadow:0 3px 12px #0b5c5722}
-.top .sorry p{font-weight:700;margin-top:8px}
+.top .sorry b{font-size:20px;margin-bottom:8px}
+.top .sorry p{font-size:16px}
+.top .sorry p+p{margin-top:9px}
+.tgo{display:block;background:var(--navy);color:#fff;font-weight:800;font-size:18px;text-align:center;text-decoration:none;border-radius:15px;padding:14px;margin-top:16px;cursor:pointer}
+.top .sorry .k{font-weight:700;font-size:15px;text-align:center;margin-top:10px}
 .sorry{background:#fff;border-radius:18px;padding:20px 18px;margin:16px 0 18px;text-align:left;font-size:16.5px;line-height:1.6}
 .sorry b{display:block;font-size:18px;font-weight:800;line-height:1.4;margin-bottom:7px}
 html.iweb .sum{grid-template-columns:1fr 24px 1fr;max-width:420px;margin-inline:auto}
@@ -44,7 +48,7 @@ html.iweb .sum .cups{width:88px}
     : /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? "ios" : "";
   if (os === "ios") document.documentElement.classList.add(IOS_APP ? "iapp" : "iweb");
 </script>
-<section class="top i"><div class="sorry"><b>아이폰 이용 임직원분들께 죄송합니다.</b>앱스토어 심사가 늦어져 앱 설치가 아직 어렵습니다. 그동안 같은 내용의 웹페이지로 이용해 주세요. 앱이 열리면 문자로 설치 링크를 보내드리겠습니다.<p>이벤트는 웹에서 먹거리만 신청하셔도 응모됩니다.</p></div></section>
+<section class="top i"><div class="sorry"><b>아이폰 사용자 신청 안내</b><p>아이폰을 사용하시는 임직원께서는 아래 웹페이지를 통해 신청해 주시기 바랍니다.</p><p>아이폰용 앱은 현재 앱스토어 심사가 진행 중이며, 심사가 완료되는 대로 별도 안내를 통해 설치 방법을 전달드릴 예정입니다.</p><p>앱 출시가 다소 지연되어 이용에 불편을 드리는 점 양해 부탁드리며, 별도 안내가 있기 전까지는 아래 웹페이지를 통해 이용해 주시기 바랍니다.</p><a class="tgo" id="topGo" data-os="ios">아이폰용 먹거리 신청</a><p class="k">이벤트는 웹에서 먹거리만 신청하셔도 응모됩니다.</p></div></section>
 <section class="top ia"><div class="sorry"><b>아이폰 앱 승인이 완료되었습니다.</b><span id="iaT">이제 앱을 바로 이용하실 수 있습니다.</span> 혼선을 드려 죄송합니다.</div></section>
 
 <style>
@@ -305,7 +309,7 @@ html.iweb .a2{display:none!important}
   // 하단 버튼: 설치 영역이 보이면 숨기고, PC에서는 설치 영역으로 이동
   const seen = new IntersectionObserver(([e]) => $("bar").classList.toggle("off", e.isIntersecting), { rootMargin: "0px 0px -90px" });
   seen.observe($("install"));
-  for (const a of [$("go"), $("aos"), $("ios"), $("barGo")]) {
+  for (const a of [$("go"), $("aos"), $("ios"), $("barGo"), $("topGo")]) {
     const url = a.dataset.os === "auto" ? mine : urlOf[a.dataset.os];
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; continue; }
     a.setAttribute("role", "button"); a.tabIndex = 0;
