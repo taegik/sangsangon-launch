@@ -25,7 +25,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offse
 </style><style>
 /* 아이폰 안내: 아이폰 앱스토어 링크가 없을 때만 보임 */
 .i{display:none}
-html.iweb .i{display:block}
+html.iweb .i,html.iapp .ia{display:block}
+.ia{display:none}
+.evn{margin-top:14px;font-size:15px;text-wrap:balance}
 html.iweb .a{display:none}
 .notice{background:var(--navy);color:#fff;padding-block:13px;text-align:center;font-size:16px;line-height:1.45;text-wrap:balance}
 .notice b{color:var(--sun);font-weight:800}
@@ -39,9 +41,10 @@ html.iweb .sum .cups{width:88px}
 <script>
   const os = /android/i.test(navigator.userAgent) ? "android"
     : /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? "ios" : "";
-  if (os === "ios" && !LINK.ios) document.documentElement.classList.add("iweb");
+  if (os === "ios") document.documentElement.classList.add(IOS_APP ? "iapp" : "iweb");
 </script>
 <section class="notice i"><b>아이폰은 웹으로 먼저 오픈합니다.</b><br>앱 설치가 늦어져 죄송합니다.</section>
+<section class="notice ia"><b>아이폰 앱 승인이 완료되었습니다.</b><br><span id="iaT">이제 앱을 바로 이용하실 수 있습니다.</span><br>혼선을 드려 죄송합니다.</section>
 
 <style>
 header{padding-top:34px;text-align:center}
@@ -198,6 +201,7 @@ header p{font-size:clamp(16px,4.3vw,20px);text-wrap:balance}
 <div><span class="art"><img src="../img/bento.webp" alt=""></span>먹거리 신청<small>~1/10(일)까지</small></div><span>=</span>
 <div><span class="art"><span class="cups"><img src="../img/cupA.webp" alt=""><img src="../img/cupB.webp" alt=""></span></span>응모 완료!</div>
 </div>
+<p class="evn ia">웹페이지에서 신청하신 분은 먹거리 신청만으로 응모됩니다.</p>
 </section>
 
 <style>
@@ -272,7 +276,8 @@ html.iweb .a2{display:none!important}
   const $ = id => document.getElementById(id);
   // 아이폰은 앱스토어 주소가 있으면 앱스토어로, 없으면 웹페이지로 연결
   const iosUrl = LINK.ios || LINK.web, urlOf = { android: LINK.android, ios: iosUrl };
-  const iosWeb = !LINK.ios, mine = os && urlOf[os];
+  const iosWeb = !IOS_APP, mine = os && urlOf[os];
+  if (!OPENED) $("iaT").textContent = "1월 4일부터 앱을 바로 이용하실 수 있습니다.";
   if (os === "ios" && iosWeb) {
     $("goText").textContent = $("barText").textContent = "웹으로 바로 이용하기";
     $("soonP").textContent = OPENED ? "웹페이지를 준비하고 있어요. 조금만 기다려 주세요." : "웹페이지는 1월 4일부터 이용할 수 있어요.";

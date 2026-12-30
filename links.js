@@ -6,6 +6,9 @@ const LINK = {
 };
 // 이 시각 전에는 모든 버튼이 '1월 4일 오픈 예정'으로 보입니다.
 const OPEN_AT = new Date("2027-01-04T08:00:00+09:00");
+// 아이폰 앱이 승인됐는지 (ios 주소를 넣으면 자동으로 켜집니다). #preview-app 은 승인 후 화면 미리 보기입니다.
+if (location.hash === "#preview-app" && !LINK.ios) LINK.ios = "https://www.apple.com/kr/app-store/";
+const IOS_APP = !!LINK.ios;
 // 주소 끝에 #preview 를 붙이면 오픈 후 화면을 미리 볼 수 있습니다.
-const OPENED = new Date() >= OPEN_AT || location.hash === "#preview";
+const OPENED = new Date() >= OPEN_AT || location.hash.startsWith("#preview");
 if (!OPENED) LINK.android = LINK.web = LINK.ios = "";

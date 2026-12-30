@@ -92,7 +92,7 @@ li p{margin-top:3px;font-size:16px}
   const $ = id => document.getElementById(id), ua = navigator.userAgent;
   const os = /android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : "";
   // 아이폰은 앱스토어 주소가 있으면 앱스토어로, 없으면 웹페이지로 연결
-  const url = { android: LINK.android, ios: LINK.ios || LINK.web }, iosWeb = !LINK.ios;
+  const url = { android: LINK.android, ios: LINK.ios || LINK.web }, iosWeb = !IOS_APP;
   const link = (a, u) => { if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; } };
   link($("aos"), url.android); link($("ios"), url.ios); link($("go"), url[os]);
   $("aos").textContent = url.android ? "Android 설치" : "Android 오픈 예정";
