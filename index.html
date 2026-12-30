@@ -245,14 +245,10 @@ header p{font-size:clamp(16px,4.3vw,20px);text-wrap:balance}
 </dialog>
 <div class="bar" id="bar"><a class="go" id="barGo" data-os="auto"><span id="barText">상상ON 앱 설치하기</span></a></div>
 
+<script src="links.js"></script>
 <script>
 {
-  // ▼ 스토어 링크: 따옴표 안에 주소만 넣으면 모든 설치 버튼에 적용되고, 오픈 전 문구와 팝업은 자동으로 사라집니다.
-  const STORE = {
-    android: "",   // 예) https://play.google.com/store/apps/details?id=...
-    ios: ""        // 예) https://apps.apple.com/kr/app/id...
-  };
-  // ▲
+  const STORE = { android: LINK.android, ios: LINK.ios };   // 주소는 links.js 에서 관리
   const $ = id => document.getElementById(id), ua = navigator.userAgent;
   const os = /android/i.test(ua) ? "android"
     : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? "ios" : "";

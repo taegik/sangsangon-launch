@@ -35,14 +35,8 @@ html.iweb .sum{grid-template-columns:1fr 24px 1fr;max-width:420px;margin-inline:
 html.iweb .sum .cups{width:88px}
 </style>
 </head><body>
+<script src="../links.js"></script>
 <script>
-  // ▼ 연결 주소: 따옴표 안에 주소만 넣으면 모든 버튼에 적용됩니다.
-  const LINK = {
-    android: "",   // 구글 플레이 주소
-    web: "",       // 앱과 동기화된 웹페이지 주소 (아이폰용)
-    ios: ""        // 앱스토어 주소. 넣으면 사과 문구가 사라지고 아이폰 버튼이 앱스토어 설치로 바뀝니다.
-  };
-  // ▲
   const os = /android/i.test(navigator.userAgent) ? "android"
     : /iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ? "ios" : "";
   if (os === "ios" && !LINK.ios) document.documentElement.classList.add("iweb");
@@ -281,7 +275,7 @@ html.iweb .a2{display:none!important}
   const iosWeb = !LINK.ios, mine = os && urlOf[os];
   if (os === "ios" && iosWeb) {
     $("goText").textContent = $("barText").textContent = "웹으로 바로 이용하기";
-    $("soonP").textContent = "웹페이지는 1월 4일부터 이용할 수 있어요.";
+    $("soonP").textContent = OPENED ? "웹페이지를 준비하고 있어요. 조금만 기다려 주세요." : "웹페이지는 1월 4일부터 이용할 수 있어요.";
     document.querySelector("#go svg").remove();
   } else if (mine) {
     $("goText").textContent = os === "android" ? "Google Play에서 설치하기" : "App Store에서 설치하기";

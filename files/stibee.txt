@@ -1,0 +1,61 @@
+<!-- 상상ON 런칭 이벤트 : 스티비 HTML 코드 상자용 (시작) -->
+<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;max-width:640px;margin:0 auto;border-collapse:collapse;" align="center">
+  <!-- 제목 -->
+  <tr>
+    <td align="center" bgcolor="#dff5f3" style="background-color:#dff5f3;padding:36px 12px 8px 12px;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto;">
+        <tr><td align="center" bgcolor="#078a83" style="background-color:#078a83;border-radius:20px;padding:7px 18px 7px 18px;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;font-size:16px;line-height:22px;font-weight:bold;color:#ffffff;">상상ON OPEN · 1/4</td></tr>
+      </table>
+      <p style="margin:16px 0 0 0;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;font-size:36px;line-height:46px;font-weight:bold;letter-spacing:-1.5px;color:#12203a;word-break:keep-all;">도전·연결·존중,<br><span style="color:#078a83;">상상ON</span> 런칭 이벤트</p>
+      <p style="margin:12px 0 0 0;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;font-size:16px;line-height:25px;color:#12203a;word-break:keep-all;">1월 4일, 도전하고, 연결되고, 존중하는<br>상상인의 새로운 시작</p>
+    </td>
+  </tr>
+  <!-- 메인 이미지 (GIF) -->
+  <tr>
+    <td align="center" bgcolor="#dff5f3" style="background-color:#dff5f3;padding:0;font-size:0;line-height:0;">
+      <a href="https://taegik.github.io/sangsangon-launch/" target="_blank" style="text-decoration:none;"><img src="https://taegik.github.io/sangsangon-launch/mail/main.gif" width="640" alt="먹거리 신청은 이제 앱에서! 회사 소식도 이제 앱에서! 상상인의 모든 것은 이제 앱에서!" style="display:block;border:0;outline:none;text-decoration:none;width:100%;max-width:640px;height:auto;font-family:'Malgun Gothic','맑은 고딕',sans-serif;font-size:17px;line-height:26px;font-weight:bold;color:#12203a;"></a>
+    </td>
+  </tr>
+  <!-- 경품 띠 -->
+  <tr>
+    <td align="center" bgcolor="#fff3d3" style="background-color:#fff3d3;padding:0;font-size:0;line-height:0;">
+      <img src="https://taegik.github.io/sangsangon-launch/mail/ribbon.png" width="640" alt="총 30명! 카페라떼 2잔 쿠폰 증정!" style="display:block;border:0;outline:none;text-decoration:none;width:100%;max-width:640px;height:auto;font-family:'Malgun Gothic','맑은 고딕',sans-serif;font-size:17px;line-height:26px;font-weight:bold;color:#12203a;">
+    </td>
+  </tr>
+  <!-- 참여 방법 -->
+  <tr>
+    <td align="center" bgcolor="#fff3d3" style="background-color:#fff3d3;padding:8px 12px 0 12px;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;">
+      <p style="margin:0;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;font-size:24px;line-height:34px;font-weight:bold;letter-spacing:-1px;color:#12203a;word-break:keep-all;">앱 알림 받기 <span style="color:#078a83;">‘ON’</span> 하고<br>먹거리 신청만 하면 응모 완료!</p>
+      <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;margin:20px 0 0 0;border-collapse:separate;">
+        <tr>
+          <td width="30%" align="center" valign="top" bgcolor="#ffffff" style="width:30%;background-color:#ffffff;border-radius:16px;padding:14px 2px 14px 2px;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;">
+            <img src="https://taegik.github.io/sangsangon-launch/mail/bell.png" width="108" alt="" style="display:block;border:0;outline:none;text-decoration:none;width:92%;max-width:108px;height:auto;margin:0 auto;">
+            <p style="margin:8px 0 0 0;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;font-size:16px;line-height:22px;font-weight:bold;letter-spacing:-0.6px;color:#12203a;word-break:keep-all;">앱 알림 ‘ON’</p>
+          </td>
+          <td width="5%" align="center" valign="middle" style="width:5%;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;font-size:22px;line-height:26px;font-weight:bold;color:#b87f0b;">+</td>
+          <td width="30%" align="center" valign="top" bgcolor="#ffffff" style="width:30%;background-color:#ffffff;border-radius:16px;padding:14px 2px 14px 2px;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;">
+            <img src="https://taegik.github.io/sangsangon-launch/mail/bento.png" width="108" alt="" style="display:block;border:0;outline:none;text-decoration:none;width:92%;max-width:108px;height:auto;margin:0 auto;">
+            <p style="margin:8px 0 0 0;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;font-size:16px;line-height:22px;font-weight:bold;letter-spacing:-0.6px;color:#12203a;word-break:keep-all;">먹거리 신청</p>
+            <p style="margin:2px 0 0 0;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;font-size:14px;line-height:20px;letter-spacing:-0.5px;color:#4b5568;">~1/10(일)까지</p>
+          </td>
+          <td width="5%" align="center" valign="middle" style="width:5%;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;font-size:22px;line-height:26px;font-weight:bold;color:#b87f0b;">=</td>
+          <td width="30%" align="center" valign="top" bgcolor="#ffffff" style="width:30%;background-color:#ffffff;border-radius:16px;padding:14px 2px 14px 2px;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;">
+            <img src="https://taegik.github.io/sangsangon-launch/mail/coffee.png" width="108" alt="" style="display:block;border:0;outline:none;text-decoration:none;width:92%;max-width:108px;height:auto;margin:0 auto;">
+            <p style="margin:8px 0 0 0;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;font-size:16px;line-height:22px;font-weight:bold;letter-spacing:-0.6px;color:#12203a;word-break:keep-all;">응모 완료!</p>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!-- 버튼 -->
+  <tr>
+    <td align="center" bgcolor="#fff3d3" style="background-color:#fff3d3;padding:28px 16px 40px 16px;">
+      <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto;">
+        <tr><td align="center" bgcolor="#12203a" style="background-color:#12203a;border-radius:16px;">
+          <a href="https://taegik.github.io/sangsangon-launch/" target="_blank" style="display:inline-block;padding:17px 44px 17px 44px;font-family:'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',Pretendard,sans-serif;font-size:18px;line-height:24px;font-weight:bold;color:#ffffff;text-decoration:none;">이벤트 자세히 보기</a>
+        </td></tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<!-- 상상ON 런칭 이벤트 (끝) -->
